@@ -1,12 +1,15 @@
 import { estaAutenticado, obtenerUsuario, cerrarSesion } from '../../auth/session.js'
+import { esAdministrador } from '../../auth/permisos.js'
 
 export function renderNavbar() {
   const autenticado = estaAutenticado()
   const usuario = obtenerUsuario()
+  const administrador = esAdministrador()
 
   const opciones = autenticado
     ? `
       <span class="text-light me-3">Hola, ${usuario?.nombre ?? 'usuario'}</span>
+      ${administrador ? '<a href="#/usuarios" class="btn btn-outline-warning btn-sm me-2">Usuarios</a>' : ''}
       <a href="#/perfil" class="btn btn-outline-light btn-sm me-2">Perfil</a>
       <button id="btn-cerrar-sesion" class="btn btn-danger btn-sm">Cerrar sesión</button>
     `

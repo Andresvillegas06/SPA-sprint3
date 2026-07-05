@@ -1,12 +1,6 @@
 import { obtenerPerfil, actualizarPerfil } from '../api/auth.api.js'
-import { estaAutenticado } from '../auth/session.js'
 
 export function renderPerfilPage() {
-  if (!estaAutenticado()) {
-    window.location.hash = '#/login'
-    return ''
-  }
-
   return `
     <main class="container flex-grow-1 d-flex align-items-center justify-content-center">
       <div class="card shadow-sm p-4" style="max-width: 400px; width: 100%;">
@@ -30,8 +24,6 @@ export function renderPerfilPage() {
 }
 
 export async function activarEventosPerfil() {
-  if (!estaAutenticado()) return
-
   const form = document.querySelector('#form-perfil')
   const mensajeError = document.querySelector('#mensaje-error')
   const mensajeExito = document.querySelector('#mensaje-exito')
